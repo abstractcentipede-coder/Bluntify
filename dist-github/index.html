@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Bluntify — Bitácora Hippie 16-Bit</title>
+  <meta name="description" content="Bluntify: bitácora interactiva retro de 16 bits para iOS y Android con estética hippie, música RPG, horda de billetes en píxeles, cronología plegable y resumen anual tipo Spotify Wrapped." />
+
+  <!-- PWA & Mobile iOS/Android Support -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#E66E3C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bluntify" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+
+  <!-- Retro 16-bit + Modern Legible Fonts (graceful offline fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="sunset">
+  <!-- Animated Hippie Sunset World Background -->
+  <div class="world-bg" aria-hidden="true">
+    <div class="world-sunburst"></div>
+    <div class="bg-orb o1"></div>
+    <div class="bg-orb o2"></div>
+    <div class="bg-orb o3"></div>
+    <div class="bg-orb o4"></div>
+    <div class="bg-particles" id="bg-particles"></div>
+  </div>
+  <div class="dither-overlay" aria-hidden="true"></div>
+
+  <!-- Stage: Mobile App Centered on Desktop, Edge-to-Edge on Phones -->
+  <div class="app-stage">
+    <aside class="desktop-hint" aria-hidden="true">
+      <span class="dh-badge">iOS · ANDROID · PWA 16-BIT</span>
+      <h2>BLUNTIFY</h2>
+      <p>Tu bitácora interactiva retro con alma hippie, música RPG en chiptune, horda de billetes en píxeles, cronología plegable y tu resumen anual estilo Wrapped.</p>
+      <div class="dh-install">
+        <strong>📲 Instalar en móvil:</strong><br />
+        • <b>iPhone (Safari):</b> Compartir → <i>Añadir a pantalla de inicio</i><br />
+        • <b>Android (Chrome):</b> Menú ⋮ → <i>Instalar aplicación</i>
+      </div>
+    </aside>
+
+    <div class="app-shell" id="app-shell">
+      <div class="shell-sparkles" id="shell-sparkles" aria-hidden="true"></div>
+
+      <!-- Sticky Retro Header -->
+      <header class="top-bar">
+        <div class="brand-wrap">
+          <div class="brand-logo" id="header-logo"></div>
+          <div class="brand-text">
+            <h1 class="brand-title">BLUNTIFY</h1>
+            <span class="brand-sub" id="header-sub">BITÁCORA HIPPIE · 16-BIT</span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-pill" id="btn-music" type="button" aria-label="Activar o silenciar música retro RPG" title="Música RPG">
+            <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="music-lbl">OFF</span>
+          </button>
+          <button class="icon-pill" id="btn-settings" type="button" aria-label="Abrir ajustes" title="Ajustes"></button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <main class="view-scroll" id="view-scroll">
+        <section class="view active" id="view-home" aria-label="Inicio"></section>
+        <section class="view" id="view-especiales" aria-label="Especiales"></section>
+        <section class="view" id="view-log" aria-label="Bitácora cronológica"></section>
+        <section class="view" id="view-wrapped" aria-label="Resumen anual Wrapped"></section>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" type="button" data-tab="home">
+          <span class="nav-ico" id="nav-ico-home"></span>
+          <span class="nav-lbl">Inicio</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="especiales">
+          <span class="nav-ico" id="nav-ico-especiales"></span>
+          <span class="nav-lbl">Especiales</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="log">
+          <span class="nav-ico" id="nav-ico-log"></span>
+          <span class="nav-lbl">Bitácora</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="wrapped">
+          <span class="nav-ico" id="nav-ico-wrapped"></span>
+          <span class="nav-lbl">Wrapped</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Shared Modal / Bottom Sheet Drawer -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-sheet" id="modal-sheet">
+      <div class="modal-head" id="modal-head">
+        <div class="modal-head-left">
+          <div id="modal-icon"></div>
+          <h3 id="modal-title">Título</h3>
+        </div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Cerrar">X</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
