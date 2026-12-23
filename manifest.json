@@ -1,0 +1,32 @@
+{
+  "name": "Bluntify",
+  "short_name": "Bluntify",
+  "description": "Tu bitácora retro de 16 bits con estética hippie para registrar tabaco, gastos, papelas, porros, mecheros y vicios especiales, con resumen anual tipo Wrapped.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#2D1810",
+  "theme_color": "#E66E3C",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
